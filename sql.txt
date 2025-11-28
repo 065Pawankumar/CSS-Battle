@@ -1,0 +1,53 @@
+CREATE TABLE challenge(
+	id VARCHAR(7) primary key,
+	name VARCHAR(50) not null,
+	colors TEXT NOT NULL
+);
+insert into challenge (id,name,colors) 
+values ('76tgaTH','Contest 888','#5D3A3A,#B5E0BA');
+
+
+
+Problems
+CREATE TABLE problems(
+	id serial primary key,
+	name varchar(20) not null,
+	colors TEXT NOT NULL
+);
+insert into problems (name,colors) 
+values('simple','#5D3A3A,#B5E0BA');
+
+
+
+create table challenges(
+	name varchar(200) primary key,
+	questionId integer references problems(id),
+	startTime timestamp not null,
+	duration integer not null
+);
+insert into challenges(name,questionId,starttime,duration)
+values ('round1',1,'2025-01-19 08:00:25-07','20');
+
+
+
+create table css_submission(
+	id serial primary key,
+	cid varchar(200) references challenges(name),
+	user_email varchar(200) not null,
+	user_name varchar(200) not null,
+	match_percentage numeric(5,2) not null,
+	code text not null,
+	submission_time timestamp default now()
+);
+
+insert into css_submission(cid,user_email,user_name,match_percentage,code) 
+values('asfsasff','rahulsah@abc.com','rahul sah','99.89','asklsa');
+
+
+
+CREATE TABLE users(
+email varchar(50) primary key,
+name varchar(50) not null,
+password varchar(200) not null
+);
+INSERT INTO users VALUES('rahulsah1207@gmail.com','rahul sah','$2a$10$d4zzzJZgIqg3T87MwvafyuyuTp6McdxqrBmKatN8l4FohMy7YqHEa');

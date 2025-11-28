@@ -1,0 +1,109 @@
+.compare-box{
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    justify-content: flex-end;
+    margin-bottom: 0.5rem;
+    font-family: "Open Sans", system-ui;
+}
+.compare-box label{
+    text-transform: uppercase;
+}
+.compare-box input{
+    width: 1.5rem;
+    height: 1.5rem;
+}
+.output-box iframe{
+    position: absolute;
+    background: #ffffff;
+    width: 400px;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+}
+.frame-output-combo{
+    position: relative;
+    width: 400px;
+    aspect-ratio: 4 / 3;
+    margin-bottom: 1rem;
+    cursor: col-resize;
+    user-select: none;
+}
+.frame-output-combo img.target{
+    position: absolute;
+    width: 400px;
+    aspect-ratio: 4 / 3;
+    opacity: 0;
+    -webkit-user-drag: none;
+}
+.slider{
+    position: absolute;
+    top: 0;
+    left: 0px;
+    height: 100%;
+    width: 2px;
+    background: red;
+    z-index: 2;
+    opacity: 0;
+    transition: opacity 0.2s ease, left 0.2s ease;
+}
+.slider span{
+    background: red;
+    padding: 2px 7px;
+    border-radius: 4px;
+    position: absolute;
+    top: 80%;
+    transform: translate(-50%, -50%);
+    font-family: "Open Sans", system-ui;
+}
+#submit-btn{
+    padding: 0.8rem 3rem;
+    background: #03A9F4;
+    font-size: 1rem;
+    text-transform: uppercase;
+    border-radius: 10px;
+    transition: 0.2s ease transform;
+    cursor: pointer;
+    margin-bottom: 1rem;
+    display: flex;
+    gap: 0.5rem;
+}
+#submit-btn .fa-spinner{
+    display: none;
+}
+#submit-btn:disabled .fa-circle-check{
+    display: none;
+}
+#submit-btn:disabled .fa-spinner{
+    display: block;
+}
+#submit-btn:hover{
+    transform: scale(1.05);
+}
+#submit-btn:disabled:hover{
+    transform: scale(1);
+}
+#submit-btn:active{
+    transform: scale(0.95);
+}
+#submit-btn:disabled{
+    background-color: grey;
+    cursor: not-allowed;
+}
+#msg-box{
+    opacity: 0;
+    background: transparent;
+    padding: 0.5rem;
+    font-family: "Open Sans", system-ui;
+    line-height: 1.5;
+    font-size: 0.8rem;
+    border-radius: 3px;
+    transition: opacity 0.4s ease-out;
+}
+#msg-box.success{
+    opacity: 1;
+    background: #8BC34A;
+}
+#msg-box.danger{
+    opacity: 1;
+    background: #ff594d;
+}
